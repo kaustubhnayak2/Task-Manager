@@ -1,0 +1,135 @@
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.navbar-brand {
+  font-size: 1.5rem;
+}
+
+.task-card {
+  border-left: 5px solid #007bff;
+  margin-bottom: 15px;
+  transition: all 0.3s ease;
+  border-radius: 8px;
+}
+
+.task-card:hover {
+  box-shadow: 0 8px 25px rgba(0,0,0,0.1) !important;
+  transform: translateY(-2px);
+}
+
+.priority-high {
+  border-left-color: #dc3545;
+}
+
+.priority-medium {
+  border-left-color: #ffc107;
+}
+
+.priority-low {
+  border-left-color: #28a745;
+}
+
+.status-pending {
+  background-color: #f8f9fa;
+}
+
+.status-in-progress {
+  background-color: #fff3cd;
+}
+
+.status-completed {
+  background-color: #d4edda;
+}
+
+.task-actions {
+  opacity: 0.4;
+  transition: opacity 0.3s ease;
+}
+
+.task-card:hover .task-actions {
+  opacity: 1;
+}
+
+.form-control {
+  padding: 0.75rem 1rem;
+}
+
+.form-control:focus {
+  border-color: #80bdff;
+  box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+}
+
+.btn {
+  border-radius: 5px;
+  padding: 0.5rem 1.5rem;
+  font-weight: 500;
+  transition: all 0.3s ease;
+}
+
+.btn-primary {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+.btn-primary:hover {
+  background-color: #0b5ed7;
+  border-color: #0a58ca;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.btn-outline-secondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.card {
+  border-radius: 8px;
+  border: none;
+  overflow: hidden;
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+.badge {
+  padding: 0.55em 0.9em;
+  font-weight: 500;
+}
+
+.rounded-pill {
+  border-radius: 50rem !important;
+}
+
+h2.display-5 {
+  font-weight: 600;
+  color: #2c3e50;
+}
+
+.lead {
+  font-weight: 400;
+}
+
+.alert {
+  border-radius: 8px;
+  padding: 1rem 1.5rem;
+}
+
+/* Animation for new and edited tasks */
+@keyframes highlight {
+  0% { background-color: rgba(13, 110, 253, 0.1); }
+  100% { background-color: transparent; }
+}
+
+.highlight {
+  animation: highlight 2s ease-out;
+}
+
+.modal-header {
+  background-color: #f8f9fa;
+} 

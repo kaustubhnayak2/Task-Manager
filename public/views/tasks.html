@@ -1,0 +1,69 @@
+<div class="container">
+  <div class="row mb-4">
+    <div class="col">
+      <h2 class="display-5 fw-bold">My Tasks</h2>
+      <p class="text-muted lead">Organize your work and life</p>
+    </div>
+    <div class="col-auto d-flex align-items-center">
+      <a href="#!/add" class="btn btn-primary btn-lg">
+        <i class="fas fa-plus me-2"></i> New Task
+      </a>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="col-12">
+      <div class="alert alert-danger" ng-if="error">{{error}}</div>
+      
+      <div ng-if="tasks.length === 0" class="text-center py-5 my-4 bg-light rounded shadow-sm">
+        <div class="py-4">
+          <h3 class="mb-3">No tasks found</h3>
+          <p class="text-muted mb-4">Create your first task to get started</p>
+          <a href="#!/add" class="btn btn-primary btn-lg px-4">Add Task</a>
+        </div>
+      </div>
+      
+      <div ng-if="tasks.length > 0">
+        <div class="card task-card shadow-sm" 
+             ng-repeat="task in tasks"
+             ng-class="'priority-' + task.priority + ' status-' + task.status">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <h4 class="card-title mb-0">{{task.title}}</h4>
+              <div class="task-actions">
+                <a href="#!/edit/{{task._id}}" class="btn btn-sm btn-outline-primary me-1">
+                  <i class="fas fa-edit"></i> Edit
+                </a>
+                <button class="btn btn-sm btn-outline-danger" ng-click="deleteTask(task._id)">
+                  <i class="fas fa-trash"></i> Delete
+                </button>
+              </div>
+            </div>
+            
+            <p class="card-text mb-3">{{task.description}}</p>
+            
+            <div class="d-flex justify-content-between align-items-center">
+              <div>
+                <span class="badge rounded-pill me-2"
+                      ng-class="{'bg-secondary': task.status === 'pending', 
+                                'bg-warning text-dark': task.status === 'in-progress', 
+                                'bg-success': task.status === 'completed'}">
+                  {{task.status}}
+                </span>
+                <span class="badge rounded-pill" 
+                      ng-class="{'bg-danger': task.priority === 'high', 
+                                'bg-warning text-dark': task.priority === 'medium', 
+                                'bg-success': task.priority === 'low'}">
+                  {{task.priority}}
+                </span>
+              </div>
+              <div class="text-muted" ng-if="task.dueDate">
+                <small><i class="fas fa-calendar-alt me-1"></i> Due: {{task.dueDate | formatDate}}</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div> 
